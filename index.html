@@ -403,19 +403,19 @@ body.yt-active #scRecovery{left:var(--stage-center,50%);max-width:calc(var(--sta
     <button class="btn primary" id="fdGo" type="submit">검색</button>
   </form>
   <div class="fd-tools">
-    <button class="chip" id="fdYouTube" type="button">YouTube 연결</button><button class="chip" id="fdPaste" type="button">붙여넣기</button>
-    <button class="chip" id="fdSoundCloud" type="button">SoundCloud 연결</button><button class="chip" id="fdListen" type="button" hidden>소리로 곡 찾기</button>
+    <button class="chip" id="fdYouTube" type="button">YouTube 저장곡</button><button class="chip" id="fdPaste" type="button">붙여넣기</button>
+    <button class="chip" id="fdSoundCloud" type="button">SoundCloud 저장곡</button><button class="chip" id="fdListen" type="button" hidden>소리로 곡 찾기</button>
     <button class="chip" id="fdListenTab" type="button">탭·시스템 소리로</button>
   </div>
   <details class="fd-more" id="ytSearchSettings"><summary>풀곡 링크 연결</summary>
-    <p class="hint">Audius는 공개곡 자동 재생을 지원해요. YouTube·SoundCloud 저장곡은 바로 재생해요. 새 곡은 공식 검색에서 공유 → 33RPM(지원 PWA) 또는 링크 붙여넣기로 연결하세요.</p>
+    <p class="hint">Audius는 공개곡 자동 재생을 지원해요. YouTube·SoundCloud 저장곡은 바로 재생해요. 새 곡의 서비스 전체 검색은 인증이 필요해요. 공식 검색에서 공유 → 33RPM(지원 기기), 또는 링크 복사 후 검색창에 바로 붙여넣으면 재생해요.</p>
     <div class="link-actions"><a id="ytSearchFallback" class="chip" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube 검색</a><a id="scSearchFallback" class="chip" href="https://soundcloud.com/search/sounds" target="_blank" rel="noopener noreferrer">SoundCloud 검색</a></div>
     <form class="add-url" id="connectForm"><input id="connectUrl" type="text" placeholder="공유한 링크 또는 전체 문구" required aria-label="풀곡 링크"><button class="btn primary" type="submit">연결 및 재생</button></form>
     <button class="chip" id="connectPaste" type="button">붙여넣고 바로 재생</button><ul class="fd-list" id="linkedResults"></ul><p class="hint" id="connectNote">한 번 연결한 곡은 이 브라우저에 기록됩니다.</p>
   </details>
 <div class="fd-meter" id="fdMeter" hidden><i id="fdMeterBar"></i></div>
   <p class="fd-msg" id="fdMsg" aria-live="polite">곡 이름이나 가수로 찾으면 제목, 가수, 앨범 커버, 가사를 한 번에 채워 줘요.</p>
-  <div class="fd-body" id="fdBody">
+  <div class="fd-body" id="fdBody"><div class="link-actions" id="quickSearchLinks" hidden><a class="chip" id="quickYT" target="_blank" rel="noopener noreferrer">YouTube에서 검색</a><a class="chip" id="quickSC" target="_blank" rel="noopener noreferrer">SoundCloud에서 검색</a></div>
     <h3 id="fdSongsH" hidden>곡</h3><ul class="fd-list" id="fdSongs"></ul>
     <h3 id="fdLyricsH" hidden>가사 후보</h3><ul class="fd-list" id="fdLyrics"></ul>
   </div>
@@ -548,7 +548,7 @@ body.yt-active #scRecovery{left:var(--stage-center,50%);max-width:calc(var(--sta
 <p class="hint">실제 오디오 분석값이 아닙니다. 알려진 BPM을 입력하거나 음악에 맞춰 탭하고 첫 박자를 맞추세요.</p>
 <label>BPM <input id="ytManualBpm" type="number" min="30" max="300" step="0.1" placeholder="예: 120"></label>
 <div class="scene-grid"><button class="chip" id="ytBpmApply" type="button">BPM 적용</button><button class="chip" id="ytTap" type="button">박자 탭</button><button class="chip" id="ytPhase" type="button">지금 박자 맞추기</button><button class="chip" id="ytBpmClear" type="button">해제</button></div>
-<p class="hint" id="ytTempoNote" role="status"></p><div class="scene-grid"><button hidden class="chip" id="ytLiveTap" type="button">박자 탭</button><button hidden class="chip" id="ytLivePhase" type="button">첫 박자 맞춤</button><button hidden class="chip" id="ytLiveSetup" type="button">BPM 설정</button><button class="chip" id="liveCapture" type="button">소리 분석</button></div></fieldset>
+<label class="switch" id="ytFreezeLabel" hidden><input id="ytFreeze" type="checkbox"><span class="sw-track"></span><span class="sw-text">YouTube 화면 움직임 정지<small>광고를 구분할 수 없는 경우에도 시각화를 정지해요. 재생에는 영향 없어요.</small></span></label><p class="hint" id="ytTempoNote" role="status"></p><div class="scene-grid"><button hidden class="chip" id="ytLiveTap" type="button">박자 탭</button><button hidden class="chip" id="ytLivePhase" type="button">첫 박자 맞춤</button><button hidden class="chip" id="ytLiveSetup" type="button">BPM 설정</button><button class="chip" id="liveCapture" type="button">소리 분석</button></div></fieldset>
 <fieldset class="group"><legend>재생 방식</legend><button class="chip" id="nativeRetry" type="button" hidden>로컬 음원: 소리만 재생</button><p class="hint" id="nativeRetryHint" hidden>소리가 안 나면 이 버튼을 눌러 주세요. 직접 재생은 분석·녹화를 끄고, 다시 누르면 분석 모드로 돌아갑니다.</p>
         <div class="scene-grid"><button class="chip" id="repeatBtn" type="button">반복: 끔</button><button class="chip" id="shuffleBtn" type="button" aria-pressed="false">섞어 듣기</button></div>
         <label class="row rate-row"><span>재생 속도</span><output id="rateOut">1.00배</output><input type="range" id="rate" min="0.5" max="2" step="0.05" value="1"></label>
@@ -900,7 +900,7 @@ function synthFrame(t, freq, time, amp, bpm) {
    유튜브 영상은 소리 데이터를 내주지 않아서 분석은 못 한다. 재생, 일시정지, 이동, 시간, 길이, 볼륨만 맞춘다. */
 function createYtPlayer() {
   const ev = {}, o = {};
-  let knownDur=0,lastGood=0; let wantPlay=false; let p = null, ready = false, st = -1, vid = '', vol = 100, rate = 1, metaCb = null, gotMeta = false, making = null, apiP = null, tries = 0;
+  let knownDur=0,lastGood=0,candidateDur=0,candidateSince=0, trusted=false; let wantPlay=false; let p = null, ready = false, st = -1, vid = '', vol = 100, rate = 1, metaCb = null, gotMeta = false, making = null, apiP = null, tries = 0;
   const fire = n => (ev[n] || []).slice().forEach(f => { try { f(); } catch (e) { /* 무시 */ } });
   const ERRS = { 2: '유튜브 주소가 올바르지 않아요.', 5: '유튜브 플레이어에서 오류가 났어요. 잠시 뒤 다시 해 보세요.', 100: '영상을 찾을 수 없거나 비공개예요.' };
   const fileNote = () => (/^https?:$/.test(location.protocol) ? '' : ' 이 페이지를 파일로 직접 열면 유튜브가 재생을 막아요. 웹 주소로 열어 주세요.');
@@ -921,15 +921,24 @@ function createYtPlayer() {
     if (gotMeta || !p || !ready) return;
     let d = null; try { d = p.getVideoData(); } catch (e) { d = null; }
     const dur = (function () { try { return p.getDuration(); } catch (e) { return 0; } })();
-    if (d && d.title && (!d.video_id || d.video_id === vid) && dur > 0) { gotMeta = true; fire('loadedmetadata'); const cb = metaCb; metaCb = null; if (cb) cb(d); }
+    if (d && d.title && d.video_id === vid && dur > 0 && trustedTimeline()) { gotMeta = true; fire('loadedmetadata'); const cb = metaCb; metaCb = null; if (cb) cb(d); }
   }
   function trustedTimeline(){
     if(!ready||!p)return false;
-    try{const d=typeof p.getVideoData==='function'?p.getVideoData():null, dur=Number(p.getDuration()), pos=Number(p.getCurrentTime());
-      if(!dur||!Number.isFinite(pos)||d?.video_id&&d.video_id!==vid||st===3){return false;}
-      if(knownDur&&Math.abs(dur-knownDur)>Math.max(8,knownDur*.12)){return false;}
-      knownDur=dur;lastGood=pos;return true;
-    }catch(_){return false;}
+    try{
+      const d=typeof p.getVideoData==='function'?p.getVideoData():null,dur=Number(p.getDuration()),pos=Number(p.getCurrentTime()),now=performance.now();
+      if(!Number.isFinite(dur)||dur<=0||!Number.isFinite(pos)||pos<0||pos>dur+1||!d?.video_id||d.video_id!==vid||!([0,1,2].includes(st))){
+        candidateDur=0;trusted=false;return false;
+      }
+      if(Math.abs(dur-candidateDur)>.5){candidateDur=dur;candidateSince=now;trusted=false;}
+      if(knownDur&&Math.abs(dur-knownDur)>Math.max(2,knownDur*.025)){
+        trusted=false;
+        // A shorter interval may be an ad; never replace established content with it.
+        if(dur<knownDur||now-candidateSince<2500)return false;
+      }
+      if(!trusted&&now-candidateSince<1600)return false;
+      knownDur=dur;lastGood=pos;trusted=true;return true;
+    }catch(_){trusted=false;return false;}
   }
   Object.defineProperty(o,'timelineUncertain',{get:()=>!trustedTimeline()});
   function onState(e) {
@@ -957,19 +966,19 @@ function createYtPlayer() {
     return making;
   }
   Object.defineProperties(o, {
-    currentTime: { get() { try { trustedTimeline();return lastGood; } catch (e) { return 0; } }, set(t) { try { if (ready) p.seekTo(t, true); } catch (e) { /* 무시 */ } } },
+    currentTime: { get() { try { trustedTimeline();return lastGood; } catch (e) { return 0; } }, set(t) { try { if (ready&&trustedTimeline()) p.seekTo(t, true); } catch (e) { /* 무시 */ } } },
     duration: { get() { try { trustedTimeline();return knownDur||NaN; } catch (e) { return NaN; } } },
     paused: { get() { return !(st === 1 || st === 3); } },
-    ended: { get() { return st === 0; } },
+    ended: { get() { return st === 0&&trustedTimeline()&&lastGood>=knownDur-2; } },
     volume: { get() { return vol / 100; }, set(v) { vol = Math.round(Math.max(0, Math.min(1, v)) * 100); try { if (ready) p.setVolume(vol); } catch (e) { /* 무시 */ } } },
-    playbackRate: { get() { return rate; }, set(r) {
+    playbackRate: { get() { try{return ready&&p.getPlaybackRate?p.getPlaybackRate():rate;}catch(_){return rate;} }, set(r) {
       rate = r; try { if (ready) { const av = p.getAvailablePlaybackRates() || [1]; p.setPlaybackRate(av.reduce((a, b) => (Math.abs(b - r) < Math.abs(a - r) ? b : a), 1)); } } catch (e) { /* 무시 */ } } }
   });
   o.errMsg = '';
   o.addEventListener = (n, f) => { (ev[n] = ev[n] || []).push(f); };
   /* 영상을 불러와 재생한다. 제목과 길이를 읽으면 cb(videoData)를 부른다 */
   o.load = (id, cb) => {
-    wantPlay=true; vid = id; knownDur=0;lastGood=0;st = -1; gotMeta = false; metaCb = cb || null; o.errMsg = '';
+    wantPlay=true; vid = id; knownDur=0;lastGood=0;candidateDur=0;candidateSince=0;trusted=false;st = -1; gotMeta = false; metaCb = cb || null; o.errMsg = '';
     if (ready) { try { if(!$('ytBox').hidden&&$('ytBox').getBoundingClientRect().height>=200)p.loadVideoById(id);else {wantPlay=false;p.cueVideoById(id);} p.setVolume(vol); } catch (e) { /* 무시 */ } return Promise.resolve(); }
     if (p) return making;                         // 플레이어가 아직 준비 중이면 만들 때의 영상이 먼저 나온다 (아래에서 다시 지정)
     return make(id).then(() => { if (vid !== id && wantPlay) { try { p.loadVideoById(vid); } catch (e) { /* 무시 */ } } }, e => {
@@ -981,6 +990,30 @@ function createYtPlayer() {
   return o;
 }
 
+/* V8: source metadata takes precedence over guesses and catalogue search results. */
+function identityText(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');}
+function identityTitle(s){return identityText(String(s||'').replace(/[\[(（][^\])）]*(?:official (?:music )?video|official audio|lyric video|lyrics|공식 영상|가사)[^\])）]*[\])）]/gi,''));}
+function identityArtist(a,b){return !!identityText(a)&&identityText(a)===identityText(b);}
+function exactTrack(c,e){
+  return !!identityTitle(e.title)&&identityTitle(c.title)===identityTitle(e.title)&&identityArtist(c.artist,e.artist)&&
+    (!e.album||!c.album||identityText(e.album)===identityText(c.album))&&(!e.dur||!c.dur||Math.abs(c.dur-e.dur)<=4);
+}
+function scArtwork(url){try{const u=new URL(url);if(u.protocol!=='https:'||!/(^|\.)sndcdn\.com$/i.test(u.hostname))return [];return [...new Set([u.href.replace(/-large\.(jpg|png)(?=$|\?)/i,'-t500x500.$1'),u.href])];}catch(_){return [];}}
+function scSourceMeta(d){
+  const artist=d.publisher_metadata?.artist||d.user?.username||'',title=String(d.title||'').trim();
+  let lyrics=typeof d.lyrics==='string'?d.lyrics.trim():'';
+  // A description is not lyrics unless an explicit lyrics section is present.
+  if(!lyrics&&typeof d.description==='string'){
+    const m=/(?:^|\n)\s*(?:lyrics|가사)\s*(?:[:：]\s*|\r?\n)([\s\S]+)/i.exec(d.description);
+    if(m){const block=m[1].split(/\n\s*(?:credits?|produced by|follow|links?|출처|크레딧|https?:\/\/)\s*[:：]?/i)[0].trim();if(block.split(/\n/).filter(x=>x.trim()).length>=2)lyrics=block;}
+  }
+  return {providerVerified:true,src:'soundcloud',title,artist,album:String(d.publisher_metadata?.album_title||''),dur:Number(d.duration)/1000||0,covers:scArtwork(d.artwork_url),sourceLyrics:lyrics.slice(0,30000),permalink:scUrl(d.permalink_url||''),sourceId:d.id?String(d.id):''};
+}
+function ytSourceMeta(d,id,dur){
+  const raw=String(d.title||''),author=String(d.author||''),m=/^(.+?)\s+[-–—]\s+(.+)$/.exec(raw),topic=/\s-\s*Topic$/i.test(author);
+  const title=topic?raw:m?m[2]:raw,artist=topic?author.replace(/\s-\s*Topic$/i,'').trim():m?m[1]:'';
+  return {providerVerified:true,src:'youtube',title,artist,dur:Number(dur)||0,covers:[],sourceId:id,channel:author};
+}
 /* SoundCloud official Widget: no credentials for public embeds. */
 function createScPlayer(){
   const o={}, handlers={}; let widget=null, ready=false, paused=true, ended=false, pos=0,dur=0,vol=1,seq=0,want=false;
@@ -996,8 +1029,8 @@ function createScPlayer(){
       if(isScShort(url)&&isScShort(resolved))o.shortUnresolved=true;else o.shortUnresolved=false;
       iframe.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(resolved)+'&auto_play=false&show_artwork=true&visual=false&show_comments=false';host.append(iframe);widget=SC.Widget(iframe);const E=SC.Widget.Events;
       const bind=(ev,fn)=>widget.bind(ev,(v)=>{if(gen===seq)fn(v);});
-      bind(E.READY,()=>{ready=true;widget.setVolume(vol*100);widget.getDuration(d=>{if(gen===seq){dur=d/1000;fire('loadedmetadata');if(!dur&&o.shortUnresolved)showScRecovery(url,'짧은 공유 주소를 해석하지 못했어요. 일반 곡 주소로 다시 연결해 주세요.');}});widget.getCurrentSound(d=>{if(gen===seq&&d)cb({title:d.title,author:d.user?.username});});if(want){widget.play();setTimeout(()=>{if(gen===seq&&want&&paused) {o.errMsg=o.shortUnresolved?'짧은 링크를 해석하지 못했거나 자동 재생이 제한됐어요. 원본 주소로 다시 연결하거나 플레이어의 ▶를 눌러 주세요.':'자동 재생이 제한됐어요. SoundCloud 플레이어 안의 ▶를 눌러 주세요.';fire('error');if(o.shortUnresolved)showScRecovery(url,o.errMsg);}},4000);}});
-      bind(E.PLAY,()=>{paused=false;ended=false;$('scRecovery').hidden=true;fire('play');});
+      bind(E.READY,()=>{ready=true;widget.setVolume(vol*100);widget.getDuration(d=>{if(gen===seq){dur=d/1000;fire('loadedmetadata');if(!dur&&o.shortUnresolved)showScRecovery(url,'짧은 공유 주소를 해석하지 못했어요. 일반 곡 주소로 다시 연결해 주세요.');}});widget.getCurrentSound(d=>{if(gen===seq&&d){const meta=scSourceMeta(d);if(meta.permalink)rememberScAlias(url,meta.permalink);if(!meta.dur)meta.dur=dur;cb(meta);}});if(want){widget.play();setTimeout(()=>{if(gen===seq&&want&&paused) {o.errMsg=o.shortUnresolved?'짧은 링크를 해석하지 못했거나 자동 재생이 제한됐어요. 원본 주소로 다시 연결하거나 플레이어의 ▶를 눌러 주세요.':'자동 재생이 제한됐어요. SoundCloud 플레이어 안의 ▶를 눌러 주세요.';fire('error');if(o.shortUnresolved)showScRecovery(url,o.errMsg);}},4000);}});
+      bind(E.PLAY,()=>{paused=false;ended=false;$('scRecovery').hidden=true;widget.getCurrentSound(d=>{if(gen===seq&&d){const meta=scSourceMeta(d);if(meta.permalink)rememberScAlias(url,meta.permalink);if(!meta.dur)meta.dur=dur;cb(meta);}});fire('play');});
       bind(E.PAUSE,()=>{paused=true;fire('pause');});
       bind(E.PLAY_PROGRESS,d=>{pos=(d.currentPosition||0)/1000;});
       bind(E.SEEK,d=>{pos=(d.currentPosition||0)/1000;});
@@ -1221,7 +1254,15 @@ const AudioSys = (() => {
     if (!back && S.kind === 'file' && S.qi >= 0 && S.qi !== i) { hist.push(S.qi); if (hist.length > 50) hist.shift(); }
     S.qi = i; S.kind = 'file'; S.yt = !!q.yt; S.sc=!!q.sc; S.title = q.meta?.title || (q.yt && !q.titled ? '유튜브' : pretty(q.name)); S.artist = q.meta?.artist||''; S.ytBpm=Number(q.bpm)||0; S.ytPhase=Number(q.phase)||0;
     if (q.yt) { startYt(m, q, i); return; }
-    if(q.sc){setMonitor(false);change();let done=false;const fin=d=>{if(done||S.queue[S.qi]!==q||mediaEl!==m)return;done=true;if(!q.meta&&d?.title){q.meta={title:d.title,artist:d.author||''};q.name=d.title+'.sc';q.file={name:q.name,size:0};S.title=d.title;}track('file',q,i);change();};m.load(q.sc,fin);if(q.meta)fin();setTimeout(fin,7000);return;}
+    if(q.sc){
+      setMonitor(false);change();let done=false,received=false;
+      const fin=d=>{if(S.queue[S.qi]!==q||mediaEl!==m||S.kind!=='file')return;
+        if(d?.title&&!received){received=true;q.meta=d;q.name=d.title+'.sc';q.file={name:q.name,size:0};S.title=d.title;S.artist=d.artist||'';
+          track('file',q,i);done=true;change();
+        }else if(!done){done=true;track('file',q,i);change();}
+      };
+      m.load(q.sc,fin);if(q.meta?.providerVerified){done=true;track('file',q,i);change();}setTimeout(()=>fin(),9000);return;
+    }
     if(q.remote && !q.plain) m.crossOrigin='anonymous'; else if(!q.plain)m.removeAttribute('crossorigin');
     m.src = q.url; m.muted=false; if(q.plain)plainVol();else m.volume=1;applyRate(); setMonitor(!q.plain);
     const p = m.play(); if (p && p.catch) p.catch(() => {if(mediaEl===m&&S.queue[S.qi]===q){if(q.local&&p&&m.error&&[3,4].includes(m.error.code))return;fail('자동 재생이 제한됐거나 재생 준비 중이에요. ▶를 다시 눌러 주세요.');change();}});
@@ -1236,19 +1277,15 @@ const AudioSys = (() => {
   function startYt(m, q, i) {
     let beat={};try{beat=JSON.parse(localStorage.getItem('33rpm.ytbeat.'+q.yt)||'{}');}catch(_){} S.ytBpm=Number(q.bpm||beat.bpm)||0; S.ytPhase=Number(q.phase||beat.phase)||0;
     setMonitor(false); applyRate(); change();
-    let done = false;
-    const fin = () => { if (done || S.queue[S.qi] !== q) return; done = true; track('file', q, i); change(); };
-    if (q.titled) { m.load(q.yt); fin(); }
-    else {
-      m.load(q.yt, d => {
-        if (S.queue[S.qi] !== q) return;
-        if (d && d.title) { q.name = ytName(d); q.titled = true; q.file = { name: q.name, size: 0 }; S.title = pretty(q.name); }
-        fin();
-      });
-      setTimeout(fin, 8000);
-    }
-    const poll = setInterval(() => { if (done || S.queue[S.qi] !== q || m !== mediaEl) { clearInterval(poll); return; } m.poll(); }, 500);
-    setTimeout(() => { clearInterval(poll); if (S.queue[S.qi] === q && m === mediaEl && m.paused && !m.errMsg && !m.currentTime) fail('자동 재생이 막혔어요. 전용 영상 영역의 ▶를 눌러 주세요.'); }, 6000);
+    let done=false,received=false;
+    const fin=d=>{if(S.queue[S.qi]!==q||mediaEl!==m||S.kind!=='file')return;
+      if(d?.title&&!received){received=true;const meta=ytSourceMeta(d,q.yt,m.duration);q.meta=meta;q.name=ytName(d);q.titled=true;q.file={name:q.name,size:0};S.title=meta.title;S.artist=meta.artist;done=true;track('file',q,i);change();}
+      else if(!done){done=true;track('file',q,i);change();}
+    };
+    m.load(q.yt,fin);if(q.meta?.providerVerified){done=true;track('file',q,i);change();}setTimeout(()=>fin(),9000);
+    const poll=setInterval(()=>{if(received||S.queue[S.qi]!==q||m!==mediaEl){clearInterval(poll);return;}m.poll();},500);
+    setTimeout(()=>clearInterval(poll),90000);
+    setTimeout(() => { if (S.queue[S.qi] === q && m === mediaEl && m.paused && !m.errMsg && !m.currentTime) fail('자동 재생이 막혔어요. 전용 영상 영역의 ▶를 눌러 주세요.'); }, 6000);
   }
 
   async function playFiles(files) {return (await addFiles(files,true,true)).n>0;}
@@ -1369,12 +1406,14 @@ const AudioSys = (() => {
   return {
     S, ensure, stop,
     timelineUncertain(){return !!(S.yt&&mediaEl?.timelineUncertain);},
+    visualFreeze(){return !!(S.yt&&(S.ytFreeze||mediaEl?.timelineUncertain));},
+    mediaRate(){return Math.max(.01,Number(mediaEl?.playbackRate)||1);},
     resumeAudio(){if(S.kind==='file'&&!S.overlay||S.kind==='demo')try{ensure();}catch(_){} },
     retryNative(){const q=S.queue[S.qi];if(!q?.local)return false;const old=mediaEl?.currentTime||0;q.plain=!q.plain;playIndex(S.qi);const m=mediaEl;if(old&&m)m.addEventListener('loadedmetadata',()=>{if(mediaEl===m)m.currentTime=Math.min(old,m.duration||old);},{once:true});return true;},
     beginScratch, moveScratch, endScratch,
     scratchStatus, scratchState(){return scratchState;}, isScratching(){return !!scratchDrag;},
     scratchActive(d){return scratchDrag===d;},
-    get liveStopped(){return liveStopped;}, playFiles, addFiles, addPlain, addYt, isSynth, pos, attachAnalysis, detachAnalysis(){detachAnalysis();change();}, addRemote(q){const i=S.queue.findIndex(x=>x.url===q.url);if(i>=0){if(q.meta)S.queue[i].meta=q.meta;this.playAt(i);return i;}S.queue.push(q);this.playAt(S.queue.length-1);return S.queue.length-1;}, removeAt(i){if(!S.queue[i])return;const active=S.kind==="file"&&S.qi===i;if(active)stop();const [q]=S.queue.splice(i,1);if(q.local)URL.revokeObjectURL(q.url);if(S.qi>=i)S.qi--;change();}, isAudio, setInfo(i, o) { if (S.qi === i) { if (o.title) S.title = o.title; S.artist = o.artist || ''; change(); } }, playDemo, useMic, useTab, toggle, getData, info, isPlaying,
+    get liveStopped(){return liveStopped;}, playFiles, addFiles, addPlain, addYt, isSynth, pos, attachAnalysis, detachAnalysis(){detachAnalysis();change();}, addRemote(q){const i=S.queue.findIndex(x=>x.url===q.url);if(i>=0){if(q.meta&&!S.queue[i].meta?.providerVerified)S.queue[i].meta=q.meta;this.playAt(i);return i;}S.queue.push(q);this.playAt(S.queue.length-1);return S.queue.length-1;}, removeAt(i){if(!S.queue[i])return;const active=S.kind==="file"&&S.qi===i;if(active)stop();const [q]=S.queue.splice(i,1);if(q.local)URL.revokeObjectURL(q.url);if(S.qi>=i)S.qi--;change();}, isAudio, setInfo(i, o) { if (S.qi === i) { if (o.title) S.title = o.title; S.artist = o.artist || ''; change(); } }, playDemo, useMic, useTab, toggle, getData, info, isPlaying,
     seek(f) { if(scratchDrag)endScratch(true); if (S.kind === 'file' && mediaEl && isFinite(mediaEl.duration)) mediaEl.currentTime = clamp(f, 0, 1) * mediaEl.duration; },
     seekBy(s) { if(scratchDrag)endScratch(true); if (S.kind === 'file' && mediaEl) mediaEl.currentTime = clamp(mediaEl.currentTime + s, 0, mediaEl.duration || 1e9); },
     next() { const k = nextIndex(false); if (k >= 0) playIndex(k); },
@@ -2278,7 +2317,7 @@ const Lyrics = (() => {
   L.save = () => {
     if (!L.key || L.src === 'demo' || !L.lines.length) return;
     try {
-      const body = JSON.stringify({ text: L.synced ? LRC.format(L.lines, L.meta) : LRC.toText(L.lines), offset: L.offset, src: L.src });
+      const body = JSON.stringify({ text: L.synced ? LRC.format(L.lines, L.meta) : LRC.toText(L.lines), offset: L.offset, src: L.src,matchVersion:8 });
       localStorage.setItem(LYRICS_STORE + L.key, body);
       let idx = []; try { idx = JSON.parse(localStorage.getItem(LYRICS_INDEX) || '[]'); } catch (e) { idx = []; }
       idx = idx.filter(k => k !== L.key); idx.push(L.key);
@@ -2289,7 +2328,7 @@ const Lyrics = (() => {
   L.restore = key => {
     try {
       const raw = localStorage.getItem(LYRICS_STORE + key); if (!raw) return false;
-      const o = JSON.parse(raw), p = LRC.parse(o.text, L.trackEnd());
+      const o = JSON.parse(raw);if(o.src==='lrclib'&&o.matchVersion!==8)return false;const p = LRC.parse(o.text, L.trackEnd());
       if (!p.lines.length) return false;
       L.lines = p.lines; L.synced = p.synced; L.meta = p.meta || {}; L.offset = +o.offset || 0; L.src = o.src || 'saved'; L.loop = 0; L.tapOn = false;
       changed(); return true;
@@ -2297,7 +2336,7 @@ const Lyrics = (() => {
   };
   L.forget = key => { try { localStorage.removeItem(LYRICS_STORE + key); } catch (e) { /* 무시 */ } };
   L.fail = () => { if (++L.errs > 2) { L.show = false; changed(); } };
-  L.srcLabel = () => ({ demo: '데모 곡 가사', file: '파일 안의 가사', embedded: '파일 안의 가사', lrc: 'LRC 파일', lrclib: '온라인(LRCLIB)', manual: '직접 입력', tap: '탭 싱크', approx: '대략 배치', saved: '저장된 가사' }[L.src] || toStr(L.src));
+  L.srcLabel = () => ({ demo: '데모 곡 가사', file: '파일 안의 가사', embedded: '파일 안의 가사', lrc: 'LRC 파일', lrclib: '온라인(LRCLIB)', soundcloud: 'SoundCloud 제공 가사', manual: '직접 입력', tap: '탭 싱크', approx: '대략 배치', saved: '저장된 가사' }[L.src] || toStr(L.src));
   return L;
 })();
 
@@ -2501,8 +2540,9 @@ const Cover = {
   blob: null, onchange: null,                  // onchange: 커버가 바뀐 뒤(blob까지 준비된 뒤) 불린다. 잠금 화면 정보 갱신용
   set(bitmap) { if (this.img && this.img.close && this.img !== bitmap) { try { this.img.close(); } catch (e) { /* 무시 */ } } this.img = bitmap; this.w = bitmap ? bitmap.width : 0; this.h = bitmap ? bitmap.height : 0; if (!bitmap) this.blob = null; this.ver++; if (!bitmap && this.onchange) this.onchange(); },
   clear() { if (this.img) this.set(null); this.blob = null; },
-  async load(blob) {
-    try { const bmp = window.createImageBitmap ? await createImageBitmap(blob) : null; if (bmp) { this.set(bmp); this.blob = blob; if (this.onchange) this.onchange(); } return bmp; } catch (e) { return null; }
+  async load(blob,stale=()=>false) {
+    try { let bmp=null;try{if(window.createImageBitmap)bmp=await createImageBitmap(blob);}catch(_){}
+      if(!bmp){const url=URL.createObjectURL(blob);try{bmp=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url;});}finally{URL.revokeObjectURL(url);}} if(stale()){bmp?.close?.();return null;} if (bmp) { this.set(bmp); this.blob = blob; if (this.onchange) this.onchange(); } return bmp; } catch (e) { return null; }
   }
 };
 
@@ -3285,7 +3325,7 @@ const Finder = (() => {
     const out = [];
     for (const c of list) {
       /* 제목이 같아도 길이가 10초 넘게 다르면 다른 버전(라이브, 연주곡 등)이라 따로 둔다 */
-      const dup = out.find(o => key(o.title) === key(c.title) && !(o.dur && c.dur && Math.abs(o.dur - c.dur) > 10) && (artistSim(o.artist, c.artist) >= .5 || (o.dur && c.dur && Math.abs(o.dur - c.dur) <= 2)));
+      const dup = out.find(o => exactTrack(c,o));
       if (dup) { c.covers.forEach(u => { if (dup.covers.indexOf(u) < 0) dup.covers.push(u); }); if (!dup.dur && c.dur) dup.dur = c.dur; if (!dup.album && c.album) dup.album = c.album; if (!dup.preview && c.preview) dup.preview = c.preview; } else out.push(c);
     }
     return out;
@@ -3310,9 +3350,8 @@ const Finder = (() => {
   function lyricScore(c, exp) {
     if (!hasText(c)) return null;
     const ts = sim(c.title, exp.title), as = exp.artist ? artistSim(c.artist, exp.artist) : .5, dd = exp.dur && c.dur ? Math.abs(c.dur - exp.dur) : null;
-    if (ts < .72) return null;
-    if (as < .45 && !(dd != null && dd <= 3 && ts >= .9)) return null;
-    if (dd != null && dd > 12) return null;
+    if (!exactTrack(c,exp)) return null;
+    if (dd == null || dd > 4) return null;
     if (exp.dur && c.synced && syncedEnd(c.synced) > exp.dur + 3) return null;      // 곡보다 길게 이어지는 싱크는 다른 버전의 가사다
     return ts * 2 + as + (dd == null ? .2 : 1.4 * (1 - Math.min(dd, 12) / 12)) + (c.synced ? (dd == null || dd <= 6 ? .7 : .2) : 0);
   }
@@ -3322,7 +3361,7 @@ const Finder = (() => {
   }
   /* exps: 비슷한 곡 이름 후보들 [{title, artist, album, dur}]. 가장 맞는 가사를 돌려준다 */
   F.lyricsFor = async (exps0, errors) => {
-    const exps = []; exps0.forEach(e => { exps.push(e); const t = tidy(e.title); if (t && t !== e.title) exps.push(Object.assign({}, e, { title: t })); });
+    const exps = exps0.filter(e=>e.title&&e.artist&&e.dur>0);if(!exps.length)return null;
     const seen = new Set(), pool = []; let netErr = null;
     const add = list => list.forEach(c => { if (!seen.has(c.id)) { seen.add(c.id); pool.push(c); } });
     const guard = p => p.catch(e => { netErr = e; return null; });
@@ -3371,11 +3410,11 @@ const Finder = (() => {
     return { songs: songs.slice(0, 14), lyrics: lyrics.slice(0, 8), errors, allFailed: failed };
   };
   /* 곡 하나의 커버 후보 */
-  F.coversFor = async (title, artist) => {
+  F.coversFor = async (title, artist, dur=0, album='') => {
     try {
       const list = merge((await itunes((title + ' ' + (artist || '')).trim())).concat(await deezer((title + ' ' + (artist || '')).trim()).catch(() => [])));
       let best = null, bs = 0;
-      for (const c of list) { const s = sim(c.title, title) * 2 + (artist ? artistSim(c.artist, artist) : .5); if (s > bs && sim(c.title, title) >= .7) { bs = s; best = c; } }
+      for (const c of list) { const s = sim(c.title, title)*2+artistSim(c.artist,artist);if(s>bs&&exactTrack(c,{title,artist,dur,album})){bs=s;best=c;} }
       return best ? best.covers : [];
     } catch (e) { return []; }
   };
@@ -3386,7 +3425,7 @@ const Finder = (() => {
     let bs = 0, song = null;
     for (const c of list) {
       const ts = sim(c.title, t0), as = exp.artist ? artistSim(c.artist, exp.artist) : 0, dd = exp.dur && c.dur ? Math.abs(c.dur - exp.dur) : null;
-      const solid = ts >= .75 && ((exp.artist && as >= .5) || (dd != null && dd <= 3) || (!exp.artist && ts >= .9 && dd == null));
+      const solid = exactTrack(c,{...exp,title:t0})&&dd!=null&&dd<=4;
       if (!solid) continue;
       const s = ts * 2 + as + (dd == null ? 0 : 1 - Math.min(dd, 12) / 12);
       if (s > bs) { bs = s; song = c; }
@@ -3483,7 +3522,7 @@ const Finder = (() => {
 
 /* 찾은 곡 정보를 곡(파일)별로 기억해서, 같은 파일을 다시 열면 바로 채운다. 커버는 그림 주소만 저장한다 */
 const Found = {
-  KEY: 'soriminui:found',
+  KEY: 'soriminui:found:v8',
   all() { try { return JSON.parse(localStorage.getItem(this.KEY)) || {}; } catch (e) { return {}; } },
   get(k) { return k ? this.all()[k] || null : null; },
   put(k, v) {
@@ -3520,7 +3559,7 @@ const Engine = (() => {
   const E = { cv, A, theme: THEMES[0], scene: 0, auto: true, autoBeats: 16, quality: 'auto', saver: false, fpsCap: 0, aspect: 0, freezeScale: false, fps: 60, reduce, onscene: null, ontheme: null };
   const idle = { f: new Uint8Array(1024), t: new Uint8Array(2048) };
   let W = 1, H = 1, dpr = 1, rscale = 1, trans = null, recent = [], lastBeat = 0, lastT = 0;
-  let needResize = true, last = 0, errs = 0, fAcc = 0, fN = 0, low = 0, warm = 0;
+  let frozenKey='',needResize = true, last = 0, errs = 0, fAcc = 0, fN = 0, low = 0, warm = 0;
 
   function resize() {
     const ww = Math.max(1, window.innerWidth), wh = Math.max(1, window.innerHeight);
@@ -3558,7 +3597,7 @@ const Engine = (() => {
 
   /* 소리 입력: 재생 중이면 실제 분석, 아니면 낮은 세기의 가상 입력으로 천천히 움직인다 */
   function feed(dt) {
-    if(AudioSys.S.yt&&AudioSys.timelineUncertain()){idle.f.fill(0);idle.t.fill(128);AN.update(idle.f,idle.t,48000,dt,false);return;}
+    if(AudioSys.visualFreeze()){idle.f.fill(0);idle.t.fill(128);AN.update(idle.f,idle.t,48000,dt,false);return;}
     if (AudioSys.S.kind==='file'&&AudioSys.S.plain&&AudioSys.S.queue[AudioSys.S.qi]?.local){idle.f.fill(0);idle.t.fill(128);AN.update(idle.f,idle.t,48000,dt,false);return;}
     if (AudioSys.isSynth()) {                                              // 유튜브: 소리를 분석할 수 없어서 박자와 상관없는 가상 입력으로 움직인다
       const bpm=AudioSys.S.ytBpm, t=bpm?((AudioSys.pos()-AudioSys.S.ytPhase)%(60/bpm)+60/bpm)%(60/bpm)+60/bpm:Math.max(0,AudioSys.pos());
@@ -3585,7 +3624,7 @@ const Engine = (() => {
     if (E.onscene) E.onscene(i);
   }
   function autoCheck() {
-    if (!E.auto || trans || (AudioSys.S.yt&&AudioSys.timelineUncertain())) return;
+    if (!E.auto || trans || AudioSys.visualFreeze()) return;
     const nb = A.beatCount - lastBeat, st = A.t - lastT;
     if ((nb >= E.autoBeats && st > 5) || st > 26) go(pickNext());
   }
@@ -3648,8 +3687,12 @@ const Engine = (() => {
     const dt = clamp((now - last) / 1000, .001, .05); last = now;
     try {
       const resized=needResize&&!ptrScene;if (resized) resize();
-      if(AudioSys.S.yt&&AudioSys.timelineUncertain()&&!resized&&W>1&&H>1)return;
-      feed(dt); autoCheck(); render(dt); meter(dt);
+      if(AudioSys.visualFreeze()){
+        const k=[AudioSys.S.qi,E.theme.id,trans?trans.to:E.scene,Lyrics.version,Cover.ver].join('|');
+        if(resized||frozenKey!==k){if(trans){E.scene=trans.to;trans=null;}feed(0);render(0);frozenKey=k;}
+        return;
+      }
+      frozenKey='';feed(dt); autoCheck(); render(dt); meter(dt);
     } catch (e) {
       if (errs++ < 3) console.error(e);
       const s = SCENES[trans ? trans.to : E.scene]; s.bad = (s.bad || 0) + 1;
@@ -4045,7 +4088,7 @@ AudioSys.S.ontrack = async ev => {
   Cover.clear();
   if (ev.kind === 'demo') { Lyrics.loadDemo(); resetAlbum(); return; }
   if (ev.kind !== 'file') { Lyrics.clear(); resetAlbum(); return; }
-  const f = ev.q.file, key = ev.q.remote||ev.q.yt||ev.q.sc ? 'remote:'+ev.q.url : keyOf(f), guess = ev.q.meta || guessFromName(f.name);
+  const f = ev.q.file, key = ev.q.remote||ev.q.yt||ev.q.sc ? 'remote:'+ev.q.url : keyOf(f), guess = ((ev.q.yt||ev.q.sc)&&!ev.q.meta?.providerVerified)?{title:ev.q.meta?.title||guessFromName(f.name).title,artist:''}:ev.q.meta||guessFromName(f.name);
   Lyrics.clear(); Lyrics.key = key; curMeta = { title: guess.title, artist: guess.artist||'', album: guess.album||'' };
   if (guess.title) AudioSys.setInfo(ev.i, guess);
   let have = false;
@@ -4059,13 +4102,20 @@ AudioSys.S.ontrack = async ev => {
     if (!have && meta.lyrics) have = !!Lyrics.setText(meta.lyrics, 'embedded');
   }
   if (meta && meta.cover) {
-    const bmp = await Cover.load(new Blob([meta.cover.data], { type: meta.cover.mime }));
+    const bmp = await Cover.load(new Blob([meta.cover.data], { type: meta.cover.mime }),()=>tok!==trackTok);
     if (tok !== trackTok) return;
     const pal = bmp ? Palette.fromImage(bmp) : null;
     if (pal) applyAlbum(pal); else resetAlbum();
   } else { Cover.clear(); resetAlbum(); }
   const pre = ev.q.meta || presets.get(key); presets.delete(key);
-  if (pre && !have) applySong(pre, null, {});     // 검색해서 불러온 곡: 찾아 둔 정보를 그대로 쓴다
+  if(ev.q.sc||ev.q.yt||pre?.src==='audius'){
+    if(pre?.providerVerified||pre?.src==='audius'){
+      if(!have&&pre.sourceLyrics){have=!!Lyrics.setText(pre.sourceLyrics,'soundcloud');if(have)Lyrics.save();}
+      if(pre.covers?.length)await putCover(pre.covers,()=>tok!==trackTok);
+      if(tok!==trackTok)return;
+    }
+    afterTrack(tok);
+  }else if (pre && !have) applySong(pre, null, {});     // 검색해서 불러온 곡: 찾아 둔 정보를 그대로 쓴다
   else afterTrack(tok);                              // 저장해 둔 정보 → (켜 둔 경우) 온라인에서 비어 있는 것 채우기                                 // 저장해 둔 정보 → (켜 둔 경우) 온라인에서 비어 있는 것 채우기
 };
 
@@ -4332,7 +4382,7 @@ $('goLp').addEventListener('click', () => { pickScene(LP_INDEX); setDrawer(false
 const prevOnscene = Engine.onscene;
 Engine.onscene = i => {
   prevOnscene(i);
-  if (i === LP_INDEX && !cfg.lpSeen && !LyricVideo.on) { cfg.lpSeen = true; save(); toast('LP 장면: 레코드를 누르면 재생·정지, 끌면 재생 위치 이동과 앱 자체 스크래치 효과음, 톤암을 끌면 그 위치로 이동해요.'); }
+  if (i === LP_INDEX && !cfg.lpSeen && !LyricVideo.on) { cfg.lpSeen = true; save(); toast('LP 장면: 레코드를 누르면 재생·정지, 끌면 재생 위치 이동과 로컬 실제 음원 스크래치, 톤암을 끌면 그 위치로 이동해요.'); }
 };
 /* 레코드나 톤암을 직접 만지면 장면이 저절로 넘어가지 않게 자동 전환을 끈다 */
 Engine.cv.addEventListener('pointerdown', () => {
@@ -4399,6 +4449,7 @@ $('fdClose').addEventListener('click', closeFinder);
 fdBack.addEventListener('click', closeFinder);
 fdEl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeFinder(); } });
 $('fdForm').addEventListener('submit', e => { e.preventDefault(); runSearch(fdQ.value); });
+fdQ.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(ytId(t)||scUrl(t)){e.preventDefault();fdQ.value=flat(t);runSearch(t);}});
 $('fdmGo').addEventListener('click', async () => {
   const t = $('fdmTitle').value.trim(), a = $('fdmArtist').value.trim();
   if (!t) { setMsg('제목을 입력해 주세요.', true); return; }
@@ -4441,7 +4492,7 @@ function itemEl(c, badge, ok, onpick, acts) {
 }
 function renderResults(res) {
   clearLists(); const fileDur = AudioSys.info().dur || 0;
-  res.songs.forEach(c => {const full=c.src==='audius'||!!c.fullAudius||!!savedLinks()[songKey(c)];$('fdSongs').appendChild(itemEl(c,full?'풀곡':(SRC_NAME[c.src]||'곡 정보'),full,chooseFull,[...(c.preview&&c.src==='itunes'?[['▶ 미리듣기','iTunes 제공 홍보용 미리듣기',playPreview]]:[]),[full?'▶ 추가·재생':'＋ 풀곡 연결','풀곡 추가 및 재생',chooseFull],['정보 적용','현재 곡에 제목과 가사 적용',pickSong]]));});
+  res.songs.forEach(c => {const full=!!c.queueUrl||c.src==='audius'||!!c.fullAudius;$('fdSongs').appendChild(itemEl(c,c.queueUrl?(c.src==='youtube'?'YouTube · 저장곡':'SoundCloud · 저장곡'):full?'풀곡':(SRC_NAME[c.src]||'곡 정보'),full,chooseFull,[...(c.preview&&c.src==='itunes'?[['▶ 미리듣기','iTunes 제공 홍보용 미리듣기',playPreview]]:[]),[full?'▶ 추가·재생':'＋ 풀곡 연결','풀곡 추가 및 재생',chooseFull],['정보 적용','현재 곡에 제목과 가사 적용',pickSong]]));});
   res.lyrics.forEach(c => {
     const d = fileDur && c.dur ? c.dur - fileDur : null, near = d != null && Math.abs(d) <= 3;      // 곡 길이와 비교해 같은 버전인지 가늠하게 한다
     $('fdLyrics').appendChild(itemEl(c, (c.synced ? '싱크' : '텍스트') + (near ? ' · 길이 일치' : d != null ? ' · 길이 ' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d)) + '초' : ''), c.synced && near, pickLyricsOnly));
@@ -4451,7 +4502,7 @@ function renderResults(res) {
 async function runSearch(q) {
   q = String(q || '').trim(); if (!q) { setMsg('찾을 곡의 제목이나 가수를 입력해 주세요.', true); return; }
   if (ytId(q)||scUrl(q)) { playConnected(q,null); return; }                // 유튜브 링크는 검색하지 않고 바로 풀곡으로 재생한다
-  linkingSong=null;$('ytSearchSettings').open=false;const my = ++fd.token; $('fdGo').disabled = true; setMsg('찾는 중…'); clearLists();
+  linkingSong=null;$('ytSearchSettings').open=false;$('quickSearchLinks').hidden=false;$('quickYT').href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);$('quickSC').href='https://soundcloud.com/search/sounds?q='+encodeURIComponent(q);const my = ++fd.token; $('fdGo').disabled = true; setMsg('찾는 중…'); clearLists();const quick=localSearch(q);if(quick.length)renderResults({songs:quick,lyrics:[]});
   try {
     let shared = null;
     if (/https?:\/\//i.test(q) || /\n/.test(q)) {
@@ -4459,9 +4510,11 @@ async function runSearch(q) {
       if (!shared.query) { setMsg(shared.note || '곡 이름을 읽지 못했어요. 곡 이름을 직접 적어 주세요.', true); return; }
       fdQ.value = q = shared.query;
     }
-    const [res,au]=await Promise.all([Finder.search(q),searchAudius(q).catch(()=>[])]); if(my!==fd.token)return;res.songs=res.songs.map(c=>{const same=au.find(a=>songKey(a)===songKey(c)&&(!c.dur||Math.abs(c.dur-a.dur)<=4));return same?Object.assign(c,{fullAudius:same}):c;});res.songs=au.concat(res.songs);if(au.length)res.allFailed=false;
+    const [res,au]=await Promise.all([Finder.search(q),searchAudius(q).catch(()=>[])]); if(my!==fd.token)return;
+    res.songs=res.songs.map(c=>{const same=au.find(a=>exactTrack(a,c)&&a.dur&&c.dur);return same?Object.assign(c,{fullAudius:same}):c;});
+    const saved=localSearch(q);res.songs=saved.concat(au,res.songs);if(au.length||saved.length)res.allFailed=false;
     if (shared && shared.exact && !res.songs.some(s => s.id === shared.exact.id)) res.songs.unshift(shared.exact);
-    if (shared && shared.covers.length && res.songs[0] && !res.songs[0].covers.length) res.songs[0].covers = shared.covers;
+    
     renderResults(res);
     if (res.allFailed) setMsg(offlineHelp(res.errors), true);
     else if (!res.songs.length && !res.lyrics.length) { $('fdManual').open = true; $('fdmTitle').value = $('fdmTitle').value || q; setMsg('검색 결과가 없어요. 제목만 적거나, 영어·한글 표기를 바꿔서 다시 찾아 보세요. 아래 "직접 입력"으로 이름을 정해서 가사와 커버를 찾을 수도 있어요.' + (Object.keys(res.errors).length ? '\n불러오지 못한 곳: ' + errNote(res.errors) : ''), true); }
@@ -4490,19 +4543,22 @@ function putLyrics(c) {
 async function putCover(urls, stale) {
   if (!urls || !urls.length) return false;
   const blob = await Finder.coverBlob(urls); if (!blob || stale()) return false;
-  const bmp = await Cover.load(blob); if (!bmp || stale()) return false;
+  const bmp = await Cover.load(blob,stale); if (!bmp || stale()) return false;
   const pal = Palette.fromImage(bmp); if (pal) applyAlbum(pal);
   return true;
 }
 /* song: { title, artist, album, dur, covers }, lyr: 가사 후보(선택), o: { live: { base, wall } } */
 async function applySong(song, lyr, o) {
   o = o || {}; const my = ++fd.apply, tok = trackTok, stale = () => my !== fd.apply || tok !== trackTok;
+  if(AudioSys.S.kind==='file'&&(!identityArtist(curMeta.artist,song.artist)||identityTitle(curMeta.title)!==identityTitle(song.title))){
+    Cover.clear();resetAlbum();if(Lyrics.src==='lrclib'){const key=Lyrics.key;Lyrics.forget(key);Lyrics.clear();Lyrics.key=key;}
+  }
   setMeta(song, true); renderLyricsUI(); refresh();
   const got = ['제목·가수'], miss = [];
   setMsg('가사와 앨범 커버를 찾는 중…');
   const errors = {}, dur = (o.preview ? song.dur : AudioSys.info().dur) || song.dur || 0;       // 미리듣기 파일은 30초라 곡 길이로 쓰지 않는다
   const wantLyr = lyr ? Promise.resolve(lyr) : Finder.lyricsFor([{ title: song.title, artist: song.artist, album: song.album, dur }], errors).catch(() => null);
-  const wantCov = (song.covers && song.covers.length ? Promise.resolve(song.covers) : Finder.coversFor(song.title, song.artist)).then(u => putCover(u, stale)).catch(() => false);
+  const wantCov = (song.covers && song.covers.length ? Promise.resolve(song.covers) : Finder.coversFor(song.title, song.artist,dur,song.album)).then(u => putCover(u, stale)).catch(() => false);
   const [L, cv] = await Promise.all([wantLyr, wantCov]); if (stale()) return;
   if (cv) { got.push('앨범 커버'); if (AudioSys.S.kind === 'file') Found.put(Lyrics.key, { covers: (song.covers || []).slice(0, 2) }); } else miss.push('앨범 커버');
   let lyrNote = '';
@@ -4525,10 +4581,12 @@ async function pickSong(c) {
   const k = AudioSys.S.kind;
   if ((!k || k === 'demo') && c.preview) { await playPreview(c); return; }       // 듣고 있는 소리가 없으면 미리듣기를 틀어서 소리와 함께 보여 준다
   if (!(await ensureTarget())) return;
+  if(AudioSys.S.kind==='file'&&!exactTrack(c,{...curMeta,dur:AudioSys.info().dur})&&!confirm('현재 곡과 제목·가수·길이가 다를 수 있어요. 이 곡의 정보로 직접 바꿀까요?'))return;
   await applySong(c, null);
 }
 async function pickLyricsOnly(c) {
   if (!(await ensureTarget())) return;
+  if(AudioSys.S.kind==='file'&&!exactTrack(c,{...curMeta,dur:AudioSys.info().dur})&&!confirm('현재 곡과 가사가 다른 버전일 수 있어요. 직접 적용할까요?'))return;
   const my = ++fd.apply;
   if (putLyrics(c)) {
     const k = AudioSys.S.kind; if ((k === 'mic' || k === 'tab')) { Lyrics.live = { base: 0, wall: performance.now() }; Lyrics.onchange && Lyrics.onchange(); }
@@ -4545,7 +4603,7 @@ async function waitDuration(tok) {
 async function afterTrack(tok) {
   const key = Lyrics.key, fm = Found.get(key);
   if (fm) {                                               // 같은 파일에서 전에 찾은 정보를 바로 쓴다
-    if (fm.title && !curMeta.title) curMeta.title = fm.title; if (fm.artist && !curMeta.artist) curMeta.artist = fm.artist; if (fm.album && !curMeta.album) curMeta.album = fm.album;
+    if (fm.title && !curMeta.title) curMeta.title = fm.title; if (fm.artist && !curMeta.artist&&!AudioSys.S.yt&&!AudioSys.S.sc) curMeta.artist = fm.artist; if (fm.album && !curMeta.album) curMeta.album = fm.album;
     AudioSys.setInfo(AudioSys.S.qi, { title: curMeta.title, artist: curMeta.artist });
     if (!Cover.img && fm.covers && fm.covers.length) await putCover(fm.covers, () => tok !== trackTok);
     if (tok !== trackTok) return;
@@ -4558,7 +4616,7 @@ async function autoFind(tok) {
   const need = { lyrics: !Lyrics.lines.length, cover: !Cover.img, info: !(curMeta.title && curMeta.artist) };
   if (!need.lyrics && !need.cover && !need.info) return;
   lyBusy = true; lyNote = '온라인에서 곡 정보를 찾는 중…'; renderLyricsUI();
-  const stale = () => tok !== trackTok;
+  const applyAtStart=fd.apply,stale = () => tok !== trackTok||applyAtStart!==fd.apply;
   try {
     const dur = await waitDuration(tok); if (stale()) return;
     const exp = { title: curMeta.title, artist: curMeta.artist, album: curMeta.album, dur, name: cur.name.replace(/\.[^.]+$/, '') };
@@ -4578,11 +4636,11 @@ async function autoFind(tok) {
       lyNote = '온라인 곡 서비스에 연결하지 못했어요.';
       if (!netNagged) { netNagged = true; toast('곡 정보를 자동으로 찾지 못했어요. 인터넷 연결이나 광고 차단 확장을 확인해 주세요. 곡 찾기(S)에서 이유를 볼 수 있어요.', true); }
     } else {
-      lyNote = miss.length && !got.length ? '온라인에서 ' + miss.join(', ') + '을(를) 찾지 못했어요. 곡 찾기(S)로 직접 찾아 보세요.' : '';
+      lyNote = miss.length && !got.length ? '제목·가수·길이가 일치하는 ' + miss.join(', ') + '을(를) 찾지 못했어요. 곡 찾기(S)로 후보를 직접 선택해 주세요.' : '';
       if (got.length) toast('자동으로 채웠어요: ' + got.join(', ') + (miss.length ? ' (못 찾음: ' + miss.join(', ') + ')' : ''));
     }
   } catch (e) { lyNote = '온라인 정보를 가져오지 못했어요.'; }
-  finally { if (!stale()) lyBusy = false; renderLyricsUI(); refresh(); }
+  finally { if (tok===trackTok) lyBusy = false; renderLyricsUI(); refresh(); }
 }
 
 /* ---------- 소리로 곡 찾기 (마이크, 탭 소리, 재생 중인 소리) ---------- */
@@ -4619,29 +4677,37 @@ $('lyLive0').addEventListener('click', () => { Lyrics.live = { base: 0, wall: pe
 
 /* ---------- 잠금 화면, 알림 영역에 곡 정보 보여 주기 ---------- */
 let mediaKey = '', mediaUrl = '', mediaHooked = false;
+function syncMediaPosition(){
+  const ms=navigator.mediaSession;if(!ms?.setPositionState)return;
+  const inf=AudioSys.info();
+  try{if(inf.kind!=='file'||!Number.isFinite(inf.dur)||inf.dur<=0||AudioSys.timelineUncertain()){ms.setPositionState();return;}
+    ms.setPositionState({duration:inf.dur,position:clamp(Number(inf.cur)||0,0,inf.dur),playbackRate:AudioSys.mediaRate()});
+  }catch(_){}
+}
 function syncMedia(force) {
   if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
   const S = AudioSys.S, inf = AudioSys.info(), ms = navigator.mediaSession;
-  if (inf.kind !== 'file' && inf.kind !== 'demo') { try { ms.metadata = null; } catch (e) { /* 무시 */ } mediaKey = ''; return; }
+  if (inf.kind !== 'file' && inf.kind !== 'demo') { try { ms.metadata = null; } catch (e) { /* 무시 */ } mediaKey = ''; syncMediaPosition();return; }
   if (!mediaHooked) {
     mediaHooked = true;
     const on = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) { /* 지원하지 않는 동작 */ } };
     on('play', () => { if (!AudioSys.isPlaying()) AudioSys.toggle(); }); on('pause', () => { if (AudioSys.isPlaying()) AudioSys.toggle(); });
     on('previoustrack', () => AudioSys.prev()); on('nexttrack', () => AudioSys.next());
     on('seekbackward', d => AudioSys.seekBy(-((d && d.seekOffset) || 10))); on('seekforward', d => AudioSys.seekBy((d && d.seekOffset) || 10));
-    on('seekto', d => { const i = AudioSys.info(); if (d && i.dur) AudioSys.seek(d.seekTime / i.dur); });
+    on('seekto', d => { const i = AudioSys.info(); if (d&&Number.isFinite(d.seekTime)&&i.dur&&!AudioSys.timelineUncertain()){AudioSys.seek(d.seekTime/i.dur);syncMediaPosition();} });
   }
   const k = S.title + '|' + S.artist + '|' + Cover.ver + '|' + curMeta.album;
   if (force || k !== mediaKey) {
     mediaKey = k; if (mediaUrl) { URL.revokeObjectURL(mediaUrl); mediaUrl = ''; }
-    const art = Cover.blob && /^https?:$/.test(location.protocol) ? [{ src: (mediaUrl = URL.createObjectURL(Cover.blob)), sizes: '512x512', type: Cover.blob.type || 'image/jpeg' }] : [];
+    const q=S.queue[S.qi],sourceArt=q?.meta?.providerVerified&&q.meta.covers?.[0];const art = Cover.blob && /^https?:$/.test(location.protocol) ? [{src:(mediaUrl=URL.createObjectURL(Cover.blob)),sizes:'512x512',type:Cover.blob.type||'image/jpeg'}] : sourceArt?[{src:sourceArt}]:[];
     try { ms.metadata = new MediaMetadata({ title: S.title || '33RPM', artist: S.artist || '', album: curMeta.album || '', artwork: art }); } catch (e) { /* 무시 */ }
   }
-  try { ms.playbackState = inf.playing ? 'playing' : 'paused'; } catch (e) { /* 무시 */ }
+  try { ms.playbackState = inf.playing ? 'playing' : 'paused'; } catch (e) { /* 무시 */ } syncMediaPosition();
 }
 const baseChange = AudioSys.S.onchange;
 AudioSys.S.onchange = () => { baseChange(); syncMedia(false); };
 Cover.onchange = () => syncMedia(false);
+setInterval(syncMediaPosition,1000);
 
 /* ---------- 앱으로 설치 (PWA) ---------- */
 let installEv = null;
@@ -4685,9 +4751,9 @@ async function playPreview(c, addOnly) {
 /* Public, keyless search + explicit provider link connection. */
 let linkingSong=null;
 const normalizeSong=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
-const songKey=c=>normalizeSong(c.artist)+'|'+normalizeSong(c.title);
-function savedLinks(){try{return JSON.parse(localStorage.getItem('33rpm.links.v4')||'{}')||{};}catch(_){return {};}}
-function rememberLink(c,url){if(!c?.title)return;try{const v=savedLinks();v[songKey(c)]=url;localStorage.setItem('33rpm.links.v4',JSON.stringify(v));}catch(_){}}
+const songKey=c=>[normalizeSong(c.artist),normalizeSong(c.title),normalizeSong(c.album),Math.round(c.dur||0),c.src||'',c.id||c.sourceId||''].join('|');
+function savedLinks(){try{return JSON.parse(localStorage.getItem('33rpm.links.v8')||'{}')||{};}catch(_){return {};}}
+function rememberLink(c,url){if(!c?.title)return;try{const v=savedLinks();v[songKey(c)]=url;localStorage.setItem('33rpm.links.v8',JSON.stringify(v));}catch(_){}}
 function scUrl(t){
   const links=String(t||'').match(/https?:\/\/[^\s<>"']+/gi)||[];
   for(const raw of links){try{
@@ -4705,22 +4771,29 @@ function scUrl(t){
 function isScShort(url){try{return ['on.soundcloud.com','snd.sc','soundcloud.app.goo.gl'].includes(new URL(url).hostname);}catch(_){return false;}}
 function scAliases(){try{return JSON.parse(localStorage.getItem('33rpm.sc.alias.v6')||'{}')||{};}catch(_){return {};}}
 function rememberScAlias(from,to){if(!isScShort(from)||isScShort(to)||!scUrl(to))return;try{const v=scAliases();v[from]=to;localStorage.setItem('33rpm.sc.alias.v6',JSON.stringify(v));}catch(_){}}
+function scOembedTarget(data){
+  try{const doc=new DOMParser().parseFromString(String(data?.html||''),'text/html'),frame=doc.querySelector('iframe'),v=frame&&scUrl(frame.getAttribute('src')||'');return v&&!isScShort(v)?v:'';}catch(_){return '';}
+}
+function scOembedJsonp(url){
+  return new Promise(resolve=>{
+    if(typeof document==='undefined'||typeof window==='undefined'){resolve('');return;}
+    const name='__scEmbed'+Math.random().toString(36).slice(2),tag=document.createElement('script');let done=false;
+    const finish=v=>{if(done)return;done=true;clearTimeout(timer);delete window[name];tag.remove();resolve(v);};
+    window[name]=data=>finish(scOembedTarget(data));tag.onerror=()=>finish('');
+    const timer=setTimeout(()=>finish(''),6500);
+    tag.src='https://soundcloud.com/oembed?format=js&url='+encodeURIComponent(url)+'&callback='+name;tag.async=true;document.head.appendChild(tag);
+  });
+}
 async function resolveSc(url){
   const cached=scUrl(scAliases()[url]);if(cached&&!isScShort(cached))return cached;
-  const c=new AbortController(),timer=setTimeout(()=>c.abort(),6500);
-  async function embed(u){try{
-    const r=await fetch('https://soundcloud.com/oembed?format=json&url='+encodeURIComponent(u),{signal:c.signal});if(!r.ok)return '';
-    const data=await r.json(),doc=new DOMParser().parseFromString(String(data.html||''),'text/html'),frame=doc.querySelector('iframe'),v=frame&&scUrl(frame.getAttribute('src')||'');
-    return v&&!isScShort(v)?v:'';
-  }catch(_){return '';}}
-  async function redirect(){if(!isScShort(url))return '';try{
-    const res=await fetch(url,{method:'GET',redirect:'follow',signal:c.signal});const target=scUrl(res.url);return target&&!isScShort(target)?target:'';
-  }catch(_){return '';}}
+  if(!isScShort(url))return url;
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),6800);
+  async function embed(){try{const r=await fetch('https://soundcloud.com/oembed?format=json&url='+encodeURIComponent(url),{signal:c.signal});return r.ok?scOembedTarget(await r.json()):'';}catch(_){return '';}}
+  async function redirect(){try{const res=await fetch(url,{method:'GET',redirect:'follow',signal:c.signal});const target=scUrl(res.url);return target&&!isScShort(target)?target:'';}catch(_){return '';}}
   try{
-    if(!isScShort(url))return (await embed(url))||url;
-    const result=await Promise.any([embed(url),redirect()].map(p=>p.then(v=>{if(v)return v;throw Error('unresolved');}))).catch(()=>url);
+    const result=await Promise.any([embed(),redirect(),scOembedJsonp(url)].map(p=>p.then(v=>{if(v)return v;throw Error('unresolved');}))).catch(()=>url);
     if(result!==url)rememberScAlias(url,result);return result;
-  }finally{clearTimeout(timer);}
+  }finally{clearTimeout(timer);c.abort();}
 }
 async function searchAudius(q){
  const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),9000);
@@ -4729,23 +4802,31 @@ async function searchAudius(q){
 }
 function openConnection(c){scRepairFrom='';linkingSong=typeof c==='string'?{title:c,artist:''}:c;const q=[linkingSong.artist,linkingSong.title].filter(Boolean).join(' ');$('ytSearchFallback').href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);$('scSearchFallback').href='https://soundcloud.com/search/sounds?q='+encodeURIComponent(q);$('ytSearchSettings').open=true;$('connectNote').textContent=q+' · 정확한 곡의 링크를 선택하세요.';setMsg('저장한 연결은 바로 재생할 수 있어요. 새 곡은 외부 검색에서 공유하거나 링크를 붙여넣으세요.');renderLinked();}
 function playAudius(c){stopPreview();closeFinder();setDrawer(false);markStarted();AudioSys.addRemote({name:c.title+'.audius',url:c.stream,remote:true,plain:false,local:false,meta:c,bpm:c.bpm||0,file:{name:c.id+'.audius',size:0}});}
-function chooseFull(c){const saved=savedLinks()[songKey(c)];if(c.fullAudius){playAudius(c.fullAudius);return;}if(c.src==='audius'&&c.stream){playAudius(c);return;}if(saved){playConnected(saved,c);return;}openConnection(c);}
+function chooseFull(c){if(c.queueUrl)return playConnected(c.queueUrl,null);if(c.fullAudius){playAudius(c.fullAudius);return;}if(c.src==='audius'&&c.stream){playAudius(c);return;}openConnection(c);}
 function searchYouTubeAndPlay(c){openConnection(c);}
+function localSearch(query,provider){
+  const words=String(query||'').trim().split(/\s+/).map(normalizeSong).filter(Boolean), out=[],seen=new Set();
+  for(const t of AudioSys.S.queue){
+    if(!t.yt&&!t.sc)continue;const src=t.yt?'youtube':'soundcloud',url=t.yt?'https://www.youtube.com/watch?v='+t.yt:t.sc;
+    if(provider&&(provider==='yt'?src!=='youtube':src!=='soundcloud'))continue;
+    const title=t.meta?.title||prettyName(t.name),artist=t.meta?.artist||'';
+    if(!words.every(w=>normalizeSong(title+' '+artist).includes(w))||seen.has(url))continue;
+    seen.add(url);out.push({title,artist,album:t.meta?.album||'',covers:t.meta?.covers||[],dur:t.meta?.dur||0,src,queueUrl:url,url});
+  }
+  return out.slice(0,30);
+}
 function renderLinked(provider){
   const list=$('linkedResults'); list.replaceChildren();
-  const words=fdQ.value.trim().split(/\s+/).map(normalizeSong).filter(Boolean), q=normalizeSong(fdQ.value), entries=new Map();
-  for(const t of AudioSys.S.queue){if(t.yt||t.sc)entries.set(t.url,{title:t.meta?.title||prettyName(t.name),artist:t.meta?.artist||'',url:t.yt?'https://www.youtube.com/watch?v='+t.yt:t.sc});}
-  for(const [key,url] of Object.entries(savedLinks())){const [artist,title]=key.split('|');if(![...entries.values()].some(t=>t.url===url))entries.set(url,{title,artist,url});}
-  const found=[...entries.values()].filter(t=>(!provider||(provider==='yt'?ytId(t.url):scUrl(t.url)))&&(!q||normalizeSong(t.title+' '+t.artist).includes(q)||words.every(w=>normalizeSong(t.title+' '+t.artist).includes(w))));
+  const found=localSearch(fdQ.value,provider);
   for(const t of found.slice(0,30)){
-    const li=document.createElement('li'), b=document.createElement('button');b.type='button';b.className='chip';b.textContent='▶ '+t.title+(t.artist?' · '+t.artist:'');b.onclick=()=>playConnected(t.url,t);li.append(b);list.append(li);
+    const li=document.createElement('li'), b=document.createElement('button');b.type='button';b.className='chip';b.textContent='▶ '+t.title+(t.artist?' · '+t.artist:'');b.onclick=()=>playConnected(t.url,null);li.append(b);list.append(li);
   }
   if(provider)setMsg(found.length?'저장한 연결 목록 · 곡을 누르면 바로 재생돼요. 새 곡은 아래 공식 검색을 이용하세요.':'저장된 곡이 없어요. 공식 검색에서 곡을 공유하거나 링크를 붙여넣으세요.');
 }
 $('fdYouTube').onclick=()=>{openConnection(fdQ.value);renderLinked('yt');};
 $('fdSoundCloud').onclick=()=>{openConnection(fdQ.value);renderLinked('sc');};
 $('connectPaste').onclick=async()=>{try{const x=await navigator.clipboard.readText();if(!completeConnection(x))$('connectUrl').focus();}catch(_){$('connectUrl').focus();setMsg('클립보드 읽기가 제한됐어요. 입력칸을 길게 눌러 붙여넣으세요.',true);}};
-function playConnected(u,c){const y=ytId(u),parsed=scUrl(u),sc=(parsed&&scUrl(scAliases()[parsed]))||parsed;if(!y&&!sc){setMsg('YouTube 영상 또는 SoundCloud 개별 트랙 URL을 넣어 주세요.',true);return false;}const url=y?'https://www.youtube.com/watch?v='+y:sc;rememberLink(c,url);stopPreview();closeFinder();setDrawer(false);markStarted();const name=(c?.title|| (y?'YouTube '+y:sc.split('/').pop().replace(/-/g,' ')))+(y?'.yt':'.sc');AudioSys.addRemote({name,url:y?'yt:'+y:sc,yt:y||undefined,sc:sc||undefined,plain:true,remote:true,titled:!!c?.title,meta:c||null,file:{name,size:0}});return true;}
+function playConnected(u,c){const y=ytId(u),parsed=scUrl(u),sc=(parsed&&scUrl(scAliases()[parsed]))||parsed;if(!y&&!sc){setMsg('YouTube 영상 또는 SoundCloud 개별 트랙 URL을 넣어 주세요.',true);return false;}const url=y?'https://www.youtube.com/watch?v='+y:sc;stopPreview();closeFinder();setDrawer(false);markStarted();const existing=AudioSys.S.queue.findIndex(t=>y?t.yt===y:t.sc&&(t.sc===sc||scUrl(scAliases()[t.sc])===sc||t.meta?.permalink===sc));if(existing>=0){AudioSys.playAt(existing);return true;}const name=(c?.title|| (y?'YouTube '+y:sc.split('/').pop().replace(/-/g,' ')))+(y?'.yt':'.sc');AudioSys.addRemote({name,url:y?'yt:'+y:sc,yt:y||undefined,sc:sc||undefined,plain:true,remote:true,titled:false,meta:c?{title:c.title,artist:'',src:'link-hint'}:null,file:{name,size:0}});return true;}
 function completeConnection(raw){
   if(scRepairFrom){const resolved=scUrl(raw);if(!resolved||isScShort(resolved)){setMsg('soundcloud.com/아티스트/곡 형식의 일반 주소를 넣어 주세요.',true);return false;}
     rememberScAlias(scRepairFrom,resolved);
@@ -4777,7 +4858,7 @@ let ytUiId='', ytTapTimes=[];
 try{$('ytSize').value=localStorage.getItem('33rpm.ytSize.v5')||'0';}catch(_){}
 $('ytSizeOut').textContent=Number($('ytSize').value)===0?'최소':$('ytSize').value+'%';
 $('ytSize').addEventListener('input',()=>{$('ytSizeOut').textContent=Number($('ytSize').value)===0?'최소':$('ytSize').value+'%';try{localStorage.setItem('33rpm.ytSize.v5',$('ytSize').value);}catch(_){}Engine.refit();});
-function refreshYtTempo(){const S=AudioSys.S, q=S.queue[S.qi], id=S.plain&&q&&!q.local?q.url:''; $('ytBpmBox').hidden=!id;
+function refreshYtTempo(){const S=AudioSys.S, q=S.queue[S.qi], id=S.plain&&q&&!q.local?q.url:''; $('ytBpmBox').hidden=!id;$('ytFreezeLabel').hidden=!S.yt;
   if(id!==ytUiId){ytUiId=id;if(id)$('ytExternal').href=q.yt?'https://www.youtube.com/watch?v='+encodeURIComponent(q.yt):q.sc||q.url;ytTapTimes=[];$('ytManualBpm').value=S.ytBpm||'';$('ytTempoNote').textContent=S.ytBpm?'수동 '+S.ytBpm+' BPM':'박자를 직접 설정하세요.';}}
 function showScRecovery(url,msg){if(!AudioSys.S.sc||AudioSys.S.queue[AudioSys.S.qi]?.sc!==url)return;$('scStatus').textContent=msg;$('scOpenOriginal').href=url;$('scRecovery').hidden=false;}
 $('scDismiss').onclick=()=>{$('scRecovery').hidden=true;};
@@ -4789,6 +4870,7 @@ function renderYtBox() {
 }
 function saveYtTempo(){const S=AudioSys.S,q=S.queue[S.qi];if(!S.plain||!q)return;q.bpm=S.ytBpm;q.phase=S.ytPhase;persistQueue();saveLocalQueue();}
 function setYtTempo(v,phase){if(!AudioSys.S.plain)return;AudioSys.S.ytBpm=v;AudioSys.S.ytPhase=phase||0;$('ytManualBpm').value=v||'';saveYtTempo();$('ytTempoNote').textContent=v?'수동 '+v+' BPM · 실제 소리 분석값 아님':'가상 움직임 (BPM 해제)';tick();}
+$('ytFreeze').checked=!!cfg.ytFreeze;AudioSys.S.ytFreeze=!!cfg.ytFreeze;$('ytFreeze').onchange=e=>{AudioSys.S.ytFreeze=cfg.ytFreeze=e.target.checked;save();Engine.refit();};
 $('ytBpmApply').onclick=()=>{const v=Number($('ytManualBpm').value);if(v>=30&&v<=300)setYtTempo(v,AudioSys.S.ytPhase);else $('ytTempoNote').textContent='30~300 BPM을 입력하세요.';};
 $('ytBpmClear').onclick=()=>setYtTempo(0,0);
 $('ytPhase').onclick=()=>{if(!AudioSys.S.ytBpm)return toast('BPM을 먼저 설정하세요.',true);setYtTempo(AudioSys.S.ytBpm,Math.max(0,AudioSys.pos()));};
@@ -4953,7 +5035,7 @@ window.soriminui = { engine: Engine, audio: AudioSys, lyrics: Lyrics, lrc: LRC, 
 const QUEUE_KEY='33rpm.queue.v4';
 function serialQueue(){return AudioSys.S.queue.filter(q=>!q.local&&q.url&&!q.url.startsWith('blob:')).map(q=>({name:q.name,url:q.url,yt:q.yt,sc:q.sc,meta:q.meta||null,bpm:q.bpm||0,phase:q.phase||0,plain:!!q.plain,remote:true,titled:!!q.titled}));}
 function persistQueue(){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(serialQueue()));}catch(_){}}
-function validQueue(v){if(!Array.isArray(v))return [];return v.slice(0,500).flatMap(q=>{if(!q||typeof q.name!=='string'||typeof q.url!=='string')return [];const yt=/^[\w-]{11}$/.test(q.yt||'')?q.yt:'';const sc=scUrl(q.sc||'');let url=yt?'yt:'+yt:sc||q.url;if(!yt&&!sc&&!/^https?:\/\//i.test(url))return [];const meta=q.meta&&typeof q.meta.title==='string'?{title:q.meta.title.slice(0,300),artist:String(q.meta.artist||'').slice(0,300),album:String(q.meta.album||'').slice(0,300),dur:Number(q.meta.dur)||0,covers:[],src:String(q.meta.src||'')}:null;return [{name:q.name.slice(0,300),url,yt:yt||undefined,sc:sc||undefined,meta,titled:!!q.titled,bpm:Number(q.bpm)||0,phase:Number(q.phase)||0,plain:!!(yt||sc||q.plain),remote:true,file:{name:q.name.slice(0,300),size:0}}];});}
+function validQueue(v){if(!Array.isArray(v))return [];return v.slice(0,500).flatMap(q=>{if(!q||typeof q.name!=='string'||typeof q.url!=='string')return [];const yt=/^[\w-]{11}$/.test(q.yt||'')?q.yt:'';const sc=scUrl(q.sc||'');let url=yt?'yt:'+yt:sc||q.url;if(!yt&&!sc&&!/^https?:\/\//i.test(url))return [];const meta=q.meta&&typeof q.meta.title==='string'?{title:q.meta.title.slice(0,300),artist:String(q.meta.artist||'').slice(0,300),album:String(q.meta.album||'').slice(0,300),dur:Number(q.meta.dur)||0,covers:(Array.isArray(q.meta.covers)?q.meta.covers:[]).filter(u=>typeof u==='string'&&/^https:\/\//.test(u)).slice(0,3),src:String(q.meta.src||''),providerVerified:!!q.meta.providerVerified,sourceId:String(q.meta.sourceId||''),permalink:scUrl(q.meta.permalink||''),sourceLyrics:String(q.meta.sourceLyrics||'').slice(0,30000)}:null;return [{name:q.name.slice(0,300),url,yt:yt||undefined,sc:sc||undefined,meta,titled:!!q.titled,bpm:Number(q.bpm)||0,phase:Number(q.phase)||0,plain:!!(yt||sc||q.plain),remote:true,file:{name:q.name.slice(0,300),size:0}}];});}
 try{AudioSys.S.queue.push(...validQueue(JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')));}catch(_){}
 const queueDB=new Promise((ok,no)=>{try{const req=indexedDB.open('33rpm-local-v5',1);req.onupgradeneeded=()=>req.result.createObjectStore('playlist');req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);}catch(e){no(e);}});
 let restoring=true, restoreFailed=false, writeChain=Promise.resolve(), lastSnapshot='';
